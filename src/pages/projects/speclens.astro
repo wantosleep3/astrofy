@@ -1,0 +1,181 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="SpecLens" sideBarActiveItemID="projects">
+  <div class="mb-8">
+    <a href="/projects" class="link link-hover text-sm opacity-70">← Back to Projects</a>
+    <div class="mt-5 mb-3 flex flex-wrap gap-2">
+      <span class="badge badge-secondary">PERSONAL BUILD</span>
+      <span class="badge badge-outline">LIVE DEMO</span>
+      <span class="badge badge-outline">COMPONENT DATA</span>
+    </div>
+    <h1 class="text-4xl font-bold mb-4">SpecLens</h1>
+    <p class="text-xl opacity-80 max-w-3xl">
+      A component replacement copilot that turns an MPN into a shortlist of
+      same-family candidates, with the parameter differences shown before an
+      engineer decides.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-6">
+      <a class="btn btn-primary" href="https://datasheet-intelligence.buwygfimb.workers.dev/" target="_blank" rel="noreferrer">Launch Live Demo ↗</a>
+      <a class="btn btn-outline" href="https://github.com/wantosleep3/speclens" target="_blank" rel="noreferrer">View Source ↗</a>
+    </div>
+  </div>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">The work behind it</h2>
+    <p class="mb-4">
+      Replacement questions are not an occasional edge case in component
+      support. Over six months, replacement recommendations were the largest
+      single ticket category in my team, and I handled more than half of
+      them. SpecLens was built around that repeated judgment task: identify
+      the part, find plausible alternatives, compare the deciding parameters,
+      and explain the differences clearly.
+    </p>
+
+    <div class="grid sm:grid-cols-3 gap-3 mb-5">
+      <div class="card bg-base-200 p-4">
+        <div class="text-3xl font-bold">208</div>
+        <div class="text-sm opacity-70 mt-1">replacement-recommendation tickets I handled in six months</div>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-3xl font-bold">53.9%</div>
+        <div class="text-sm opacity-70 mt-1">of the team's replacement-recommendation tickets</div>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-3xl font-bold">33.8%</div>
+        <div class="text-sm opacity-70 mt-1">of all team tickets were replacement recommendations</div>
+      </div>
+    </div>
+
+    <div class="card bg-base-200 p-5">
+      <div class="font-semibold mb-4">Team ticket mix, 2026-06-17 to 2026-12-17</div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <div class="flex justify-between mb-1"><span>Replacement recommendations</span><span>386</span></div>
+          <div class="h-3 rounded bg-base-300"><div class="h-3 rounded bg-primary" style="width:100%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Part selection</span><span>268</span></div>
+          <div class="h-3 rounded bg-base-300"><div class="h-3 rounded bg-secondary" style="width:69%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Parameter questions</span><span>244</span></div>
+          <div class="h-3 rounded bg-base-300"><div class="h-3 rounded bg-accent" style="width:63%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>All other categories</span><span>243</span></div>
+          <div class="h-3 rounded bg-base-300"><div class="h-3 rounded bg-neutral" style="width:63%"></div></div>
+        </div>
+      </div>
+      <p class="text-xs opacity-60 mt-4">
+        Adjacent categories are shown for context, not added into SpecLens
+        coverage. The core workflow targets replacement recommendations.
+      </p>
+    </div>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">Try the demo</h2>
+    <ol class="list-decimal pl-6 space-y-2">
+      <li>Open the demo and enter an MPN, or choose one of the prepared presets.</li>
+      <li>Check the identity match and structured parameter table.</li>
+      <li>Review the graded replacement candidates.</li>
+      <li>Select a candidate to compare parameters side by side.</li>
+      <li>Use the generated customer-reply draft as a starting point, then confirm pinout and datasheet conditions.</li>
+    </ol>
+    <div class="alert mt-4">
+      <span class="text-sm">
+        SpecLens is a screening copilot, not an approval system. A candidate
+        still needs datasheet, pinout, footprint and application checks before
+        it is recommended for a design.
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">How it works</h2>
+    <div class="grid md:grid-cols-4 gap-3">
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">01 · Identify</div>
+        <div class="font-semibold mt-1">DigiKey identity match</div>
+        <p class="text-sm opacity-70 mt-2">Exact MPN or an explicitly labelled suffix variant. No fuzzy first result is presented as the part.</p>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">02 · Recall</div>
+        <div class="font-semibold mt-1">Leaf-category search</div>
+        <p class="text-sm opacity-70 mt-2">Candidates are recalled inside the same DigiKey leaf category using specification keywords.</p>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">03 · Grade</div>
+        <div class="font-semibold mt-1">Hard gates first</div>
+        <p class="text-sm opacity-70 mt-2">Polarity, voltage, current, channel count and other deciding parameters can reject or downgrade a candidate before scoring.</p>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">04 · Explain</div>
+        <div class="font-semibold mt-1">Difference table</div>
+        <p class="text-sm opacity-70 mt-2">Same, different and unknown parameters are shown side by side, with a customer-reply draft.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">Why there are two search boxes</h2>
+    <p class="mb-3">
+      The first version read manufacturer datasheets and used AI extraction.
+      That produced page-level evidence, but repeated full-chain analyses
+      exhausted the Cloudflare Workers AI free allocation during testing.
+      A demo that stops working after its own self-test is not a reliable
+      workflow.
+    </p>
+    <p>
+      I therefore tested DigiKey structured parameters as the main screening
+      flow. It makes no Workers AI call. The datasheet flow remains below it
+      as the evidence flow, so the current demo intentionally keeps both
+      search boxes while the boundary between screening and evidence is
+      refined.
+    </p>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">What I measured</h2>
+    <div class="overflow-x-auto">
+      <table class="table table-zebra">
+        <thead><tr><th>Check</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Identity matching</td><td>12/12 fixed LDO, MOSFET and op-amp queries returned an exact MPN or labelled suffix variant.</td></tr>
+          <tr><td>Candidate relevance</td><td>The original DigiKey edition returned unrelated logic, diode and BJT candidates. Leaf-category recall brought the shortlist back to same-family parts.</td></tr>
+          <tr><td>Main-flow samples</td><td>12/12 sample MPNs returned 8 candidates each; one invalid MPN returned an explicit not-found result.</td></tr>
+          <tr><td>Browser path</td><td>LM1117MPX-3.3/NOPB showed 17 parameters, 8 candidates, a difference table and candidate switching.</td></tr>
+          <tr><td>Datasheet extraction</td><td>An earlier golden-set evaluation scored 28/32 deciding fields correct, with written error analysis in the repository.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">Design decisions</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><strong>Screening before approval.</strong> The tool compresses identity matching, candidate recall and parameter comparison; the engineer still owns the final replacement decision.</li>
+      <li><strong>Unknown stays visible.</strong> Missing or conflicting parameters should be shown as unknown or pending confirmation, not silently treated as a match.</li>
+      <li><strong>Package is a gate, not a footnote.</strong> Package differences are highlighted and downgraded; pin count and pinout still require datasheet confirmation.</li>
+      <li><strong>Measure the failure mode.</strong> Candidate recall was tested with fixed positive and trap candidates instead of judging the demo by whether the list looked plausible.</li>
+    </ul>
+  </section>
+
+  <section class="mb-9">
+    <h2 class="text-2xl font-bold mb-3">Scope and limitations</h2>
+    <ul class="list-disc pl-6 space-y-2">
+      <li>Distributor structured parameters do not prove pinout, footprint, thermal behaviour, stability or layout compatibility.</li>
+      <li>Grading is a screening heuristic, not a probability or design approval.</li>
+      <li>Exact Recall@8 against single predeclared candidates was 2/12, below the original validation line; other plausible alternatives were not credited by that metric.</li>
+      <li>Alt-same calibration and package pin-count gates are still being tightened.</li>
+      <li>Stock, price and lead time are not promised by the demo.</li>
+    </ul>
+  </section>
+
+  <div class="border-t border-base-300 pt-6 flex flex-wrap gap-3">
+    <a class="btn btn-primary" href="https://datasheet-intelligence.buwygfimb.workers.dev/" target="_blank" rel="noreferrer">Try the Demo ↗</a>
+    <a class="btn btn-outline" href="https://github.com/wantosleep3/speclens" target="_blank" rel="noreferrer">Source Code ↗</a>
+  </div>
+</BaseLayout>
