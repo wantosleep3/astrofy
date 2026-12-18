@@ -12,9 +12,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
     </div>
     <h1 class="text-4xl font-bold mb-4">SpecLens</h1>
     <p class="text-xl opacity-80 max-w-3xl">
-      A component replacement copilot that turns an MPN into a shortlist of
-      same-family candidates, with the parameter differences shown before an
-      engineer decides.
+      A single-search replacement workbench: enter one MPN, see the rules
+      that decide a replacement, compare graded candidates side by side,
+      then confirm a selection before drafting the customer reply.
     </p>
     <div class="flex flex-wrap gap-3 mt-6">
       <a class="btn btn-primary" href="https://datasheet-intelligence.buwygfimb.workers.dev/" target="_blank" rel="noreferrer">Launch Live Demo ↗</a>
@@ -78,15 +78,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <section class="mb-9">
     <h2 class="text-2xl font-bold mb-3">Try the demo</h2>
     <ol class="list-decimal pl-6 space-y-2">
-      <li>Open the demo and enter an MPN, or choose one of the prepared presets.</li>
-      <li>Check the identity match and structured parameter table.</li>
-      <li>Review the graded replacement candidates.</li>
-      <li>Select a candidate to compare parameters side by side.</li>
-      <li>Use the generated customer-reply draft as a starting point, then confirm pinout and datasheet conditions.</li>
+      <li>Use the single search box: type any MPN, or pick a typical part from the category presets to see the grading in action.</li>
+      <li>Read the parameter rules first. Core parameters show the direction that matters and the allowed range; secondary parameters stay folded below.</li>
+      <li>Adjust a rule in the Control column if the application allows it, then Apply to re-grade the loaded candidates without searching again. Reset restores the defaults.</li>
+      <li>Check up to three candidates and compare them against the original side by side. Price pills and Match score / Price: low to high / Best value sorting keep cost visible without letting a cheap part outrank a failed gate.</li>
+      <li>Confirm the selection, then generate the customer-reply draft. It carries a disclaimer: the recommendation is for reference only and must be validated in the actual circuit and datasheet.</li>
     </ol>
     <div class="alert mt-4">
       <span class="text-sm">
-        SpecLens is a screening copilot, not an approval system. A candidate
+        SpecLens is a screening workbench, not an approval system. A candidate
         still needs datasheet, pinout, footprint and application checks before
         it is recommended for a design.
       </span>
@@ -94,33 +94,43 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   </section>
 
   <section class="mb-9">
-    <h2 class="text-2xl font-bold mb-3">How it works</h2>
-    <div class="grid md:grid-cols-4 gap-3">
+    <h2 class="text-2xl font-bold mb-3">How the workbench flows</h2>
+    <div class="grid md:grid-cols-3 gap-3">
       <div class="card bg-base-200 p-4">
-        <div class="text-xs uppercase opacity-60">01 · Identify</div>
-        <div class="font-semibold mt-1">DigiKey identity match</div>
-        <p class="text-sm opacity-70 mt-2">Exact MPN or an explicitly labelled suffix variant. No fuzzy first result is presented as the part.</p>
+        <div class="text-xs uppercase opacity-60">01 · Search</div>
+        <div class="font-semibold mt-1">One MPN in</div>
+        <p class="text-sm opacity-70 mt-2">Exact MPN or an explicitly labelled suffix variant, with category presets for a quick start and a history panel for recent searches.</p>
       </div>
       <div class="card bg-base-200 p-4">
-        <div class="text-xs uppercase opacity-60">02 · Recall</div>
-        <div class="font-semibold mt-1">Leaf-category search</div>
-        <p class="text-sm opacity-70 mt-2">Candidates are recalled inside the same DigiKey leaf category using specification keywords.</p>
+        <div class="text-xs uppercase opacity-60">02 · Rules</div>
+        <div class="font-semibold mt-1">Deciding parameters, visible</div>
+        <p class="text-sm opacity-70 mt-2">Core and secondary rules show direction and allowed range. Control switches stage changes; Apply re-grades locally, Reset restores defaults.</p>
       </div>
       <div class="card bg-base-200 p-4">
         <div class="text-xs uppercase opacity-60">03 · Grade</div>
-        <div class="font-semibold mt-1">Hard gates first</div>
-        <p class="text-sm opacity-70 mt-2">Polarity, voltage, current, channel count and other deciding parameters can reject or downgrade a candidate before scoring.</p>
+        <div class="font-semibold mt-1">Five tiers, hard gates first</div>
+        <p class="text-sm opacity-70 mt-2">Direct replacement, Upgraded, Package alternative, Similar, or Not a replacement. A different package downgrades instead of hiding in a footnote.</p>
       </div>
       <div class="card bg-base-200 p-4">
-        <div class="text-xs uppercase opacity-60">04 · Explain</div>
-        <div class="font-semibold mt-1">Difference table</div>
-        <p class="text-sm opacity-70 mt-2">Same, different and unknown parameters are shown side by side, with a customer-reply draft.</p>
+        <div class="text-xs uppercase opacity-60">04 · Compare</div>
+        <div class="font-semibold mt-1">Side by side, colour-coded</div>
+        <p class="text-sm opacity-70 mt-2">Better than the original is dark green, the same is light green, different is yellow, worse is red, and unknown stays gray. Scan the yellow and red cells first.</p>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">05 · Price</div>
+        <div class="font-semibold mt-1">Cost without clutter</div>
+        <p class="text-sm opacity-70 mt-2">A small price pill on each candidate, with sorting by match score, price, or best value within each grade tier.</p>
+      </div>
+      <div class="card bg-base-200 p-4">
+        <div class="text-xs uppercase opacity-60">06 · Reply</div>
+        <div class="font-semibold mt-1">Confirmed before drafted</div>
+        <p class="text-sm opacity-70 mt-2">The AI customer reply is generated only after the engineer confirms the checked candidates, and it ends with a validation disclaimer.</p>
       </div>
     </div>
   </section>
 
   <section class="mb-9">
-    <h2 class="text-2xl font-bold mb-3">Why there are two search boxes</h2>
+    <h2 class="text-2xl font-bold mb-3">How it got here</h2>
     <p class="mb-3">
       The first version read manufacturer datasheets and used AI extraction.
       That produced page-level evidence, but repeated full-chain analyses
@@ -128,12 +138,16 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       A demo that stops working after its own self-test is not a reliable
       workflow.
     </p>
+    <p class="mb-3">
+      The next version screened with DigiKey structured parameters and kept
+      the datasheet flow beside it. That proved the data path, but two
+      entrances split one judgment task in half.
+    </p>
     <p>
-      I therefore tested DigiKey structured parameters as the main screening
-      flow. It makes no Workers AI call. The datasheet flow remains below it
-      as the evidence flow, so the current demo intentionally keeps both
-      search boxes while the boundary between screening and evidence is
-      refined.
+      Version 1.2.0 rebuilds it as one workbench: DigiKey structured
+      parameters drive identity, rules, recall and grading in a single
+      search, and AI is used only where it earns its quota — suggesting
+      rules for unfamiliar categories and drafting the confirmed reply.
     </p>
   </section>
 
@@ -144,9 +158,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <thead><tr><th>Check</th><th>Result</th></tr></thead>
         <tbody>
           <tr><td>Identity matching</td><td>12/12 fixed LDO, MOSFET and op-amp queries returned an exact MPN or labelled suffix variant.</td></tr>
-          <tr><td>Candidate relevance</td><td>The original DigiKey edition returned unrelated logic, diode and BJT candidates. Leaf-category recall brought the shortlist back to same-family parts.</td></tr>
-          <tr><td>Main-flow samples</td><td>12/12 sample MPNs returned 8 candidates each; one invalid MPN returned an explicit not-found result.</td></tr>
-          <tr><td>Browser path</td><td>LM1117MPX-3.3/NOPB showed 17 parameters, 8 candidates, a difference table and candidate switching.</td></tr>
+          <tr><td>Candidate shortlist</td><td>12/12 samples returned 8 candidates each; one invalid MPN returned an explicit not-found result.</td></tr>
+          <tr><td>Trap candidates</td><td>Predeclared tempting-but-wrong candidates received a dangerous top grade in 0 of 12 cases.</td></tr>
+          <tr><td>Grade distribution</td><td>Across 96 candidates: Direct replacement 10, Upgraded 11, Package alternative 9, Similar 60, Not a replacement 6.</td></tr>
+          <tr><td>Unit prices</td><td>93 of 96 candidates returned a DigiKey unit price; break quantities vary and are shown on hover.</td></tr>
+          <tr><td>Exact Recall@8</td><td>2/12 against single predeclared candidates, below the original 10/12 validation line. Other plausible alternatives were not credited by that metric.</td></tr>
           <tr><td>Datasheet extraction</td><td>An earlier golden-set evaluation scored 28/32 deciding fields correct, with written error analysis in the repository.</td></tr>
         </tbody>
       </table>
@@ -160,6 +176,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <li><strong>Unknown stays visible.</strong> Missing or conflicting parameters should be shown as unknown or pending confirmation, not silently treated as a match.</li>
       <li><strong>Package is a gate, not a footnote.</strong> Package differences are highlighted and downgraded; pin count and pinout still require datasheet confirmation.</li>
       <li><strong>Measure the failure mode.</strong> Candidate recall was tested with fixed positive and trap candidates instead of judging the demo by whether the list looked plausible.</li>
+      <li><strong>Rules are adjustable, visibly.</strong> An engineer can relax a rule for a real application limit, but the change is staged, marked user-adjusted, and resettable.</li>
     </ul>
   </section>
 
@@ -169,8 +186,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <li>Distributor structured parameters do not prove pinout, footprint, thermal behaviour, stability or layout compatibility.</li>
       <li>Grading is a screening heuristic, not a probability or design approval.</li>
       <li>Exact Recall@8 against single predeclared candidates was 2/12, below the original validation line; other plausible alternatives were not credited by that metric.</li>
-      <li>Alt-same calibration and package pin-count gates are still being tightened.</li>
-      <li>Stock, price and lead time are not promised by the demo.</li>
+      <li>Grade calibration is still being tightened; Similar is deliberately the largest tier.</li>
+      <li>Prices are DigiKey reference prices at varying break quantities. Stock and lead time are not promised.</li>
     </ul>
   </section>
 
