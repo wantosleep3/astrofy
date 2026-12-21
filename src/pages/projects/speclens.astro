@@ -159,10 +159,11 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         <tbody>
           <tr><td>Identity matching</td><td>12/12 fixed LDO, MOSFET and op-amp queries returned an exact MPN or labelled suffix variant.</td></tr>
           <tr><td>Candidate shortlist</td><td>12/12 samples returned 8 candidates each; one invalid MPN returned an explicit not-found result.</td></tr>
-          <tr><td>Trap candidates</td><td>Predeclared tempting-but-wrong candidates received a dangerous top grade in 0 of 12 cases.</td></tr>
-          <tr><td>Grade distribution</td><td>Across 96 candidates: Direct replacement 10, Upgraded 11, Package alternative 9, Similar 60, Not a replacement 6.</td></tr>
+          <tr><td>Trap candidates</td><td>Predeclared tempting-but-wrong candidates received a dangerous top grade in 0 of 12 cases; none entered the top 8 at all.</td></tr>
+          <tr><td>Grade distribution</td><td>Across 96 candidates: Direct replacement 10, Upgraded 9, Package alternative 8, Similar 63, Not a replacement 6 (re-run 2026-12-21 after tolerance defaults were tightened to ±0%).</td></tr>
           <tr><td>Unit prices</td><td>93 of 96 candidates returned a DigiKey unit price; break quantities vary and are shown on hover.</td></tr>
           <tr><td>Exact Recall@8</td><td>2/12 against single predeclared candidates, below the original 10/12 validation line. Other plausible alternatives were not credited by that metric.</td></tr>
+          <tr><td>Repeatability</td><td>The same 12 queries run twice back to back returned identical top-8 sets, order, grades and scores in 12 of 12 cases.</td></tr>
           <tr><td>Datasheet extraction</td><td>An earlier golden-set evaluation scored 28/32 deciding fields correct, with written error analysis in the repository.</td></tr>
         </tbody>
       </table>
@@ -176,7 +177,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <li><strong>Unknown stays visible.</strong> Missing or conflicting parameters should be shown as unknown or pending confirmation, not silently treated as a match.</li>
       <li><strong>Package is a gate, not a footnote.</strong> Package differences are highlighted and downgraded; pin count and pinout still require datasheet confirmation.</li>
       <li><strong>Measure the failure mode.</strong> Candidate recall was tested with fixed positive and trap candidates instead of judging the demo by whether the list looked plausible.</li>
-      <li><strong>Rules are adjustable, visibly.</strong> An engineer can relax a rule for a real application limit, but the change is staged, marked user-adjusted, and resettable.</li>
+      <li><strong>Direction is preset; tolerance is not.</strong> Rules ship with the conventional direction (current rating not lower, DCR not higher, package must equal) but tolerance defaults to ±0% — a near-original value means exact until the engineer personally relaxes it for a real application limit. The system never pre-relaxes a parameter on the engineer's behalf; a relaxation is staged, marked user-adjusted, and resettable.</li>
     </ul>
   </section>
 
